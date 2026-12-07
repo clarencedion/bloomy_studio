@@ -22,11 +22,17 @@ env:
   #     - BUILD
   #     - RUNTIME
 
-  # Notifications e-mail : secrets gérés par Cloud Secret Manager.
-  # firebase apphosting:secrets:set RESEND_API_KEY
-  # - variable: RESEND_API_KEY
-  #   secret: RESEND_API_KEY
-  # - variable: LEADS_FROM_EMAIL
-  #   value: "Bloomy Studio <notifications@studio.bloomy.one>"
-  #   availability:
-  #     - RUNTIME
+  # Notifications e-mail des demandes (contact, audit, ramonage) vers
+  # contact@bloomy.one. La clé est le secret RESEND_API_KEY du projet, partagé
+  # avec l'app Bloomy (accès accordé au backend par
+  # `firebase apphosting:secrets:grantaccess RESEND_API_KEY --backend bloomystudio`).
+  # L'expéditeur doit être sur un domaine validé dans Resend : bloomy.one l'est,
+  # studio.bloomy.one non.
+  - variable: RESEND_API_KEY
+    secret: RESEND_API_KEY
+    availability:
+      - RUNTIME
+  - variable: LEADS_FROM_EMAIL
+    value: "Bloomy Studio <contact@bloomy.one>"
+    availability:
+      - RUNTIME

@@ -61,9 +61,12 @@ export async function storeLead(lead: Lead): Promise<boolean> {
  * Clé lue uniquement côté serveur, jamais exposée au client.
  */
 export async function notifyTeam(lead: Lead): Promise<void> {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.LEADS_FROM_EMAIL;
-  if (!apiKey || !from) return;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const from = process.env.LEADS_FROM_EMAIL?.trim();
+  if (!apiKey || !from) {
+    console.warn("[leads] E-mail non envoyé : RESEND_API_KEY ou LEADS_FROM_EMAIL absente.");
+    return;
+  }
 
   const lines = Object.entries({
     Type: lead.kind,
@@ -77,13 +80,14 @@ export async function notifyTeam(lead: Lead): Promise<void> {
     Échéance: lead.timeframe,
     Budget: lead.budget,
     Message: lead.message,
+    Page: lead.source.page,
   })
     .filter(([, v]) => v)
     .map(([k, v]) => `${k} : ${v}`)
     .join("\n");
 
   try {
-    await fetch("https://api.resend.com/emails", {
+    const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
@@ -92,10 +96,20 @@ export async function notifyTeam(lead: Lead): Promise<void> {
       body: JSON.stringify({
         from,
         to: [site.email],
-        subject: `[Bloomy Studio] Nouvelle demande ${lead.kind} : ${lead.name}`,
+        // « Répondre » dans la boîte mail écrit directement au prospect.
+        reply_to: lead.email,
+        subject: `[Bloomy Studio] Nouvelle demande ${lead.sector === "ramonage" ? "ramonage" : lead.kind} : ${lead.name}`,
         text: lines,
       }),
     });
+    if (!response.ok) {
+      // Resend refuse sans lever d'exception (domaine non validé, clé
+      // révoquée…) : on le journalise pour que l'échec ne passe pas inaperçu.
+      console.error(
+        `[leads] Resend a refusé la notification (${response.status}) :`,
+        (await response.text()).slice(0, 500),
+      );
+    }
   } catch (error) {
     console.error("[leads] Notification e-mail échouée :", error);
   }
