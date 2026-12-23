@@ -117,7 +117,7 @@ const sectors: SectorLink[] = [
     name: "Fleuristes",
     hint: "Notre spécialité : saisons, deuil, mariages, click-and-collect et arrivages du matin.",
     href: "/fleuristes",
-    phone: mobileOf("maison-orpha"),
+    phone: mobileOf("fleurs-ditalie"),
   },
   {
     name: "Salons de coiffure",
@@ -260,7 +260,7 @@ export default function SitesInternetPage() {
             <Link href="/realisations">ce que nous avons déjà livré</Link>.
           </>
         }
-        caption="Sur les téléphones : Maison Orpha (Reims) et Rodolphe Dion Coiffure (Dol-de-Bretagne), deux sites livrés, puis RamoPlus, le site que nous avons conçu pour le ramonage."
+        caption="Sur les téléphones : Fleurs d'Italie (Paris) et Rodolphe Dion Coiffure (Dol-de-Bretagne), deux sites livrés, puis RamoPlus, le site que nous avons conçu pour le ramonage."
       />
 
       <section className="pb-20 pt-4 sm:pb-28 sm:pt-8">

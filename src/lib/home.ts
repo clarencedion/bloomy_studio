@@ -33,7 +33,7 @@ export const homeHero = {
       "gb-performance",
       "nails-by-cindy",
       "net-plus-services",
-      "maison-orpha",
+      "maison-mana",
       "flovia",
     ],
     right: [
@@ -75,7 +75,7 @@ export const homeSectors = {
       name: "Fleuristes",
       line: "Saisons, deuil, mariages et click-and-collect : notre spécialité.",
       href: "/fleuristes",
-      slug: "maison-orpha",
+      slug: "fleurs-ditalie",
     },
     {
       id: "beaute",

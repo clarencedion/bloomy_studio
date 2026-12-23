@@ -38,7 +38,7 @@ const crumbs = [
 /* Ouverture : un site de fleuriste en ligne, sur téléphone. Aucune
    affirmation sur la maintenance de ce client : c'est le site tel qu'il
    s'affiche aujourd'hui. */
-const heroSite = getShowcaseSite("kl-fleurs");
+const heroSite = getShowcaseSite("maison-hortense");
 
 /** Les engagements mensuels, en grille 2 × 2 à teintes croisées. */
 const commitments: { icon: Icon; title: string; body: string; tone: string }[] = [
