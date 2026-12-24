@@ -14,6 +14,11 @@ import { absoluteUrl } from "@/lib/site";
 /** Date de dernière évolution significative des pages statiques (mise à jour à chaque refonte de contenu). */
 const STATIC_CONTENT_UPDATED = new Date("2026-07-24");
 
+/** Pages reprises depuis cette date : la leur, à changer avec leur contenu. */
+const UPDATED: Record<string, string> = {
+  "/fleuristes/site-internet": "2026-12-24",
+};
+
 const staticPaths = [
   "/",
   "/fleuristes",
@@ -43,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticPaths.map((path) => ({
       url: absoluteUrl(path),
-      lastModified: STATIC_CONTENT_UPDATED,
+      lastModified: UPDATED[path] ? new Date(UPDATED[path]) : STATIC_CONTENT_UPDATED,
     })),
     ...publishedCaseStudies().map((cs) => ({
       url: absoluteUrl(`/realisations/${cs.slug}`),

@@ -167,7 +167,7 @@ export const showcaseSites = [
     kind: "client",
     tone: "#efe3da",
     long: { image: "/realisations/long/fleurs-ditalie.webp", width: 960, height: 3000 },
-    liveUrl: "https://fleurs-ditalie.web.app",
+    liveUrl: "https://www.fleursditalie.com",
     name: "Fleurs d'Italie",
     city: "Paris",
     sector: "fleuriste",
@@ -192,7 +192,7 @@ export const showcaseSites = [
     kind: "client",
     tone: "#eadfd3",
     long: { image: "/realisations/long/monloup.webp", width: 960, height: 3000 },
-    liveUrl: "https://monloup.web.app",
+    liveUrl: "https://fleuriste-roanne.fr",
     name: "Monloup",
     city: "Roanne",
     sector: "fleuriste",
@@ -217,7 +217,7 @@ export const showcaseSites = [
     kind: "client",
     tone: "#e9e5d6",
     long: { image: "/realisations/long/artistfloral.webp", width: 960, height: 3000 },
-    liveUrl: "https://artistfloral.web.app",
+    liveUrl: "https://artistfloral.fr",
     name: "Artistfloral",
     city: "Vertou",
     sector: "fleuriste",
@@ -242,7 +242,7 @@ export const showcaseSites = [
     kind: "client",
     tone: "#ece2d8",
     long: { image: "/realisations/long/maison-hortense.webp", width: 960, height: 3000 },
-    liveUrl: "https://maisonhortense.web.app",
+    liveUrl: "https://chezmaisonhortense.fr",
     name: "Maison Hortense",
     city: "Saint-Nauphary",
     sector: "fleuriste",
@@ -267,7 +267,7 @@ export const showcaseSites = [
     kind: "client",
     tone: "#ece8e0",
     long: { image: "/realisations/long/la-cle-des-champs.webp", width: 960, height: 3000 },
-    liveUrl: "https://lacledeschamps.web.app",
+    liveUrl: "https://lacledeschampsfleuriste.fr",
     name: "La Clé des Champs & des Thés",
     city: "Bellegarde",
     sector: "fleuriste",
@@ -342,7 +342,7 @@ export const showcaseSites = [
     kind: "client",
     tone: "#ebd8d6",
     long: { image: "/realisations/long/capifiore.webp", width: 960, height: 3000 },
-    liveUrl: "https://capifiore.web.app",
+    liveUrl: "https://capifiore.fr",
     name: "Capifiore",
     city: "Cap Corse · Luri",
     sector: "fleuriste",
@@ -367,7 +367,7 @@ export const showcaseSites = [
     kind: "client",
     tone: "#f8e6d3",
     long: { image: "/realisations/long/la-fine-fleur.webp", width: 960, height: 3000 },
-    liveUrl: "https://lafinefleur.web.app",
+    liveUrl: "https://lafinefleurmuzillac.fr",
     name: "La Fine Fleur",
     city: "Muzillac",
     sector: "fleuriste",
@@ -392,7 +392,7 @@ export const showcaseSites = [
     kind: "client",
     tone: "#e7e1d6",
     long: { image: "/realisations/long/atelier-de-laurent.webp", width: 960, height: 3000 },
-    liveUrl: "https://atelierdelaurent.web.app",
+    liveUrl: "https://atelierdelaurent.fr",
     name: "Atelier de Laurent",
     city: "Notre-Dame-de-Monts",
     sector: "fleuriste",
@@ -614,10 +614,10 @@ export const showcaseSites = [
   },
   {
     slug: "univers-des-fleurs-marolles",
-    kind: "recent",
+    kind: "client",
     tone: "#2e1f21",
     long: { image: "/realisations/long/univers-des-fleurs-marolles.webp", width: 960, height: 3000 },
-    liveUrl: "https://univers-des-fleurs-marolles.vercel.app",
+    liveUrl: "https://luniversdesfleurs.fr",
     name: "L'univers des fleurs",
     city: "Marolles-en-Brie",
     sector: "fleuriste",
@@ -914,10 +914,10 @@ export const showcaseSites = [
   },
   {
     slug: "velours-vegetal-avranches",
-    kind: "recent",
+    kind: "client",
     tone: "#ebe6e0",
     long: { image: "/realisations/long/velours-vegetal-avranches.webp", width: 960, height: 3000 },
-    liveUrl: "https://velours-vegetal-avranches.vercel.app",
+    liveUrl: "https://veloursetvegetal.fr",
     name: "Velours & Végétal",
     city: "Avranches",
     sector: "fleuriste",
@@ -989,10 +989,10 @@ export const showcaseSites = [
   },
   {
     slug: "lagave",
-    kind: "recent",
+    kind: "client",
     tone: "#2f271e",
     long: { image: "/realisations/long/lagave.webp", width: 960, height: 3000 },
-    liveUrl: "https://lagave-laturballe.vercel.app",
+    liveUrl: "https://lagavefleuriste.fr",
     name: "L'Agave",
     city: "La Turballe",
     sector: "fleuriste",
@@ -1039,10 +1039,10 @@ export const showcaseSites = [
   },
   {
     slug: "maison-mana",
-    kind: "recent",
+    kind: "client",
     tone: "#e0ebe3",
     long: { image: "/realisations/long/maison-mana.webp", width: 960, height: 3000 },
-    liveUrl: "https://maison-mana-fleuriste.vercel.app",
+    liveUrl: "https://maisonmana-fleuriste.fr",
     name: "Maison MaNa",
     city: "Séné, Morbihan",
     sector: "fleuriste",
@@ -2894,8 +2894,18 @@ export function isDevUrl(url: string): boolean {
  */
 export function siteHost(site: Pick<ShowcaseSite, "liveUrl" | "name">): string {
   if (isDevUrl(site.liveUrl)) return site.name;
-  return new URL(site.liveUrl).hostname;
+  return new URL(site.liveUrl).hostname.replace(/^www\./, "");
 }
+
+/**
+ * Les sites de fleuristes livrés et ouverts à leur propre nom de domaine : une
+ * preuve qui se vérifie en un clic. Étape lue dans le CRM (« terminé » ou
+ * « payé ») et adresses ouvertes une à une le 2026-12-24. Fleurs d'Italie
+ * d'abord (demande de Clarence, 2026-12-23).
+ */
+export const deliveredFloristSites: readonly ShowcaseSite[] = [...floristSites]
+  .filter((s) => s.kind === "client" && !isDevUrl(s.liveUrl))
+  .sort((a, b) => Number(b.slug === "fleurs-ditalie") - Number(a.slug === "fleurs-ditalie"));
 
 
 export function getShowcaseSite(slug: ShowcaseSlug): ShowcaseSite | undefined {

@@ -115,12 +115,12 @@ test("la page réalisations permet de filtrer les projets par catégorie", async
     await expect(banner).toBeHidden();
   }
 
-  // Par défaut, tous les projets (21 livrés, 53 récents, 36 concepts), par
+  // Par défaut, tous les projets (23 livrés, 49 récents, 36 concepts), par
   // lots de douze : le bouton ajoute le lot suivant jusqu'au dernier.
   const cards = page.locator("#portfolio-grid article");
   const more = page.getByRole("button", { name: /^Afficher \d+ projets? de plus$/ });
   await expect(cards).toHaveCount(12);
-  for (const expected of [24, 36, 48, 60, 72, 84, 96, 108, 110]) {
+  for (const expected of [24, 36, 48, 60, 72, 84, 96, 108]) {
     await more.click();
     await expect(cards).toHaveCount(expected);
   }

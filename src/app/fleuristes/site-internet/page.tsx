@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   ArrowRight,
+  ArrowUpRight,
   Article,
   Lightning,
   MapPin,
@@ -21,14 +22,14 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import type { FaqItem } from "@/components/ui/FaqAccordion";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
-import { getShowcaseSite, type ShowcaseSite, type ShowcaseSlug } from "@/lib/portfolio";
+import { deliveredFloristSites, getShowcaseSite, siteHost, type ShowcaseSite, type ShowcaseSlug } from "@/lib/portfolio";
 import { serviceSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Création de site internet pour fleuriste, sur mesure",
   description:
-    "Un site de fleuriste conçu sur mesure : identité propre, mobile impeccable, pages services qui convertissent et contenus que vous modifiez vous-même.",
+    `Votre site de fleuriste dessiné sur mesure par une agence qui connaît le métier : ${deliveredFloristSites.length} sites livrés, en vitrine ou avec vente en ligne et livraison locale.`,
   path: "/fleuristes/site-internet",
 });
 
@@ -74,7 +75,7 @@ const deliverables: { icon: Icon; title: string; body: ReactNode }[] = [
 ];
 
 /** Les trois téléphones de la section mobile, du plus bas au plus haut. */
-const mobileSlugs = ["fleurs-ditalie", "monloup", "julius"] as const satisfies readonly ShowcaseSlug[];
+const mobileSlugs = ["monloup", "fleurs-ditalie", "maison-mana"] as const satisfies readonly ShowcaseSlug[];
 const mobileSites = mobileSlugs
   .map((slug) => getShowcaseSite(slug))
   .filter((s): s is ShowcaseSite => Boolean(s));
@@ -104,6 +105,26 @@ const steps = [
   },
 ];
 
+/** Ce qui change un devis : des causes, jamais un montant (aucun prix public à ce jour). */
+const priceFactors = [
+  {
+    title: "Le nombre de pages",
+    body: "Mariage, deuil, entreprises, ateliers\u00a0: chaque service qui doit être trouvé sur Google mérite sa page. Trois services ou huit, ce n'est pas le même travail.",
+  },
+  {
+    title: "La vente en ligne",
+    body: "Catalogue, créneaux de retrait, zones de livraison, paiement\u00a0: c'est la plus grosse différence entre deux devis. Elle peut aussi venir dans un second temps, sur la même base.",
+  },
+  {
+    title: "Vos photos et vos textes",
+    body: "Si vous les avez, nous les mettons en valeur. Sinon, nous vous montrons comment photographier vos bouquets au téléphone, ou nous préparons une séance photo.",
+  },
+  {
+    title: "Le site que vous avez déjà",
+    body: "Le remplacer demande de rediriger les adresses que Google et vos clients connaissent. C'est du travail discret, et c'est ce qui protège votre visibilité.",
+  },
+];
+
 const routes = [
   {
     href: "/fleuristes/e-commerce",
@@ -123,15 +144,15 @@ const routes = [
 
 const faq: FaqItem[] = [
   {
-    question: "Pourquoi pas un site Wix ou un template à 30\u00a0€\u00a0?",
+    question: "Site sur mesure ou modèle tout fait, que choisir\u00a0?",
     answer: (
       <p>
-        Vous pouvez tout à fait démarrer ainsi, beaucoup le font. Les limites
-        arrivent vite&nbsp;: un design partagé avec des centaines de commerces, des
-        performances moyennes sur mobile, un référencement local difficile à
-        travailler sérieusement, et un temps considérable passé à bricoler.
-        Notre travail se compare au vôtre&nbsp;: une composition sur mesure ne joue
-        pas dans la même catégorie qu&apos;un bouquet de station-service.
+        Un modèle tout fait est une façon honnête de démarrer&nbsp;: il se met en
+        ligne vite et coûte peu. Il montre ses limites quand votre boutique a
+        une identité à défendre, quand vos services méritent chacun leur page,
+        ou quand le site doit vous amener des commandes. C&apos;est là que le
+        sur-mesure prend son sens&nbsp;: rien n&apos;est à contourner, tout part de
+        votre façon de travailler.
       </p>
     ),
   },
@@ -169,17 +190,13 @@ const faq: FaqItem[] = [
     ),
   },
   {
-    question: "Combien ça coûte\u00a0?",
+    question: "Travaillez-vous avec des fleuristes partout en France\u00a0?",
     answer: (
       <p>
-        Sur devis, après un échange sur votre situation&nbsp;: voir{" "}
-        <Link href="/services">le détail des offres</Link>. Le devis liste
-        précisément ce qui est inclus. Pour vous faire une idée du marché,
-        lisez aussi notre article{" "}
-        <Link href="/blog/site-internet-fleuriste-checklist">
-          sur ce que doit contenir un site de fleuriste
-        </Link>
-        .
+        Oui. Le studio est à Nantes, et les fleuristes dont nous avons fait le
+        site sont à Paris, à Roanne, à Avranches ou au Cap Corse. Le cadrage se
+        fait dans votre boutique ou en visio, et vous suivez la suite sur un
+        lien privé.
       </p>
     ),
   },
@@ -204,15 +221,55 @@ export default function SiteInternetPage() {
         eyebrow="Fleuristes · Site internet"
         title={
           <>
-            Un site de fleuriste à la hauteur de{" "}
-            <span className="text-bloom-ink">votre vitrine</span>
+            Création de site internet{" "}
+            <span className="text-bloom-ink">pour fleuriste</span>
           </>
         }
-        lede="Pas vos photos posées dans un template&nbsp;: un site qui raconte votre maison et guide vers la commande."
+        lede="Pas vos photos posées dans un modèle&nbsp;: un site dessiné à partir de votre boutique, qui raconte votre maison et guide vers la commande. En ligne en quatre semaines environ, sur devis."
         aside={<DuoShowcase slug="maison-hortense" eager />}
       >
         <HeroActions placement="site_internet_hero" />
       </PageHero>
+
+      {/* La preuve d'abord : le registre des sites livrés, chacun à son nom de
+          domaine. Desktop : une ligne par boutique. Mobile : deux lignes. */}
+      <section className="pb-4 pt-16 sm:pt-24">
+        <Container width="wide">
+          <div className="max-w-3xl">
+            <h2 className="text-display-lg">
+              {deliveredFloristSites.length}&nbsp;sites de fleuristes à ouvrir dès maintenant
+            </h2>
+            <p className="lede mt-5">
+              Du Cap Corse à la presqu&apos;île guérandaise, chaque boutique a son
+              nom de domaine, ses couleurs et sa façon de vendre. C&apos;est la
+              meilleure façon de nous juger.
+            </p>
+          </div>
+          <ul className="mt-10 border-t border-line-strong sm:mt-14">
+            {deliveredFloristSites.map((site) => (
+              <li key={site.slug} className="border-b border-line">
+                <a
+                  href={site.liveUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="group grid gap-x-8 gap-y-1 py-4 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1.1fr)] md:items-baseline"
+                >
+                  <span className="flex flex-wrap items-baseline gap-x-3">
+                    <span className="text-display-sm transition-colors group-hover:text-bloom-ink">{site.name}</span>
+                    <span className="text-[0.95rem] text-forest-faint">{site.city}</span>
+                  </span>
+                  <span className="hidden text-[0.95rem] text-forest-soft md:block">{site.focus}</span>
+                  <span className="inline-flex items-center gap-1 text-[0.95rem] font-semibold text-bloom-ink md:justify-self-end">
+                    {siteHost(site)}
+                    <ArrowUpRight aria-hidden="true" weight="bold" className="arrow-nudge-up size-3.5" />
+                    <span className="sr-only"> (nouvel onglet)</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
       {/* Ce que vous recevez : le propos reste collé à gauche pendant que
           la liste défile à droite. Mobile : propos puis liste. */}
@@ -317,6 +374,37 @@ export default function SiteInternetPage() {
             La version détaillée de ce processus&nbsp;:{" "}
             <Link href="/methode">notre méthode</Link>.
           </p>
+        </Container>
+      </section>
+
+      {/* Le prix, expliqué par ses causes. Desktop : deux colonnes de deux sur
+          un panneau vert pâle. Mobile : une colonne. */}
+      <section className="pb-20 sm:pb-28">
+        <Container width="wide">
+          <div className="leaf-lg bg-mint px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
+            <div className="max-w-3xl">
+              <h2 className="text-display-lg">Ce qui fait le prix d&apos;un site de fleuriste</h2>
+              <p className="lede mt-5">
+                Nous travaillons sur devis, parce qu&apos;un site de cinq pages et
+                une boutique en ligne avec livraison ne demandent pas le même
+                travail. Quatre choses font la différence.
+              </p>
+            </div>
+            <dl className="mt-10 grid gap-x-12 sm:mt-12 md:grid-cols-2">
+              {priceFactors.map((f) => (
+                <div key={f.title} className="border-t border-line-strong py-6">
+                  <dt className="text-display-sm">{f.title}</dt>
+                  <dd className="mt-2 max-w-[58ch] leading-relaxed text-forest-soft">{f.body}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="prose-links mt-4 max-w-3xl leading-relaxed text-forest-soft">
+              Restent ensuite le nom de domaine et l&apos;hébergement, chaque année,
+              et <Link href="/fleuristes/maintenance">la maintenance</Link>{" "}si vous
+              nous la confiez. Le devis liste précisément ce qui est inclus&nbsp;:
+              voir <Link href="/services">le détail des offres</Link>.
+            </p>
+          </div>
         </Container>
       </section>
 

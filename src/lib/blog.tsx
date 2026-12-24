@@ -297,7 +297,7 @@ export const blogPosts: BlogPost[] = [
           repère utile face à un devis qui promet deux semaines (souvent un
           thème à peine personnalisé) ou qui s&apos;étire sur six mois sans
           jalon clair. Le détail de ce déroulé est sur{" "}
-          <Link href="/fleuristes/site-internet">notre page site internet</Link>.
+          <Link href="/fleuristes/site-internet">notre page création de site pour fleuriste</Link>.
         </p>
 
         <h2>La checklist récapitulative</h2>
